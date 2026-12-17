@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>どっちがお得？お買い物計算機</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 遊び心ギミック用パーティクルキャンバス -->
+    <canvas id="fxCanvas"></canvas>
+
+    <header class="app-header">
+        <div class="header-inner">
+            <h1>🍳 どっちがお得？お買い物計算機</h1>
+            <p>価格と量を入れるだけ！カードをタップして比較の主役を切り替えられます</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- コントロールバー -->
+        <section class="toolbar">
+            <div class="toolbar-left">
+                <div class="unit-selector">
+                    <label for="globalUnit">単位グループ</label>
+                    <select id="globalUnit">
+                        <option value="g" selected>g / kg（重さ）</option>
+                        <option value="ml">ml / L（容量）</option>
+                        <option value="個">個（個数）</option>
+                    </select>
+                </div>
+                <span class="hint-pill">💡 2位以下のカードをタップすると比較の主役になります</span>
+            </div>
+            <button type="button" id="resetBtn" class="btn-reset">リセット</button>
+        </section>
+
+        <!-- 商品カード一覧（2個なら2列、3個以上なら最大6列まで横並び） -->
+        <section class="items-section">
+            <div id="itemsList" class="items-grid count-2">
+                <!-- JavaScriptでカードを生成 -->
+            </div>
+
+            <button type="button" id="addItemBtn" class="btn-add">
+                <span class="plus-icon">＋</span> 比較する商品を追加する
+            </button>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
