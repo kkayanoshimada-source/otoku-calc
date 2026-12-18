@@ -23,16 +23,13 @@
     <main class="container">
         <!-- コントロールバー -->
         <section class="toolbar">
-            <div class="toolbar-left">
-                <div class="unit-selector">
-                    <label for="globalUnit">単位グループ</label>
-                    <select id="globalUnit">
-                        <option value="g" selected>g / kg（重さ）</option>
-                        <option value="ml">ml / L（容量）</option>
-                        <option value="個">個（個数）</option>
-                    </select>
-                </div>
-                <span class="hint-pill">💡 2位以下のカードをタップすると比較の主役になります</span>
+            <div class="unit-selector">
+                <label for="globalUnit">単位</label>
+                <select id="globalUnit">
+                    <option value="g" selected>g / kg</option>
+                    <option value="ml">ml / L</option>
+                    <option value="個">個</option>
+                </select>
             </div>
             <button type="button" id="resetBtn" class="btn-reset">リセット</button>
         </section>
